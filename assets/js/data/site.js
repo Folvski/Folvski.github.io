@@ -54,5 +54,12 @@ export const site = {
       href:  'tel:+375297768419',
       app:   'viber://chat?number=375297768419',
     },
+    {
+      key:   'wa',
+      ratio: 0.75,
+      label: 'WhatsApp: +375 (29) 776-84-19',
+      href:  'https://wa.me/375297768419',
+      blank: true,
+    },
   ],
 };

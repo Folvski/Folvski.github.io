@@ -51,8 +51,8 @@
 
 .contact-cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
   list-style: none;
   padding: 0;
 }

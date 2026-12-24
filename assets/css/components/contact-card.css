@@ -57,6 +57,7 @@
 .contact-card--tg .contact-card__glyph { --d: .8325; }
 .contact-card--ig .contact-card__glyph { --d: .78; }
 .contact-card--vb .contact-card__glyph { --d: .75; }
+.contact-card--wa .contact-card__glyph { --d: .75; }
 
 .contact-card__go {
   position: absolute;

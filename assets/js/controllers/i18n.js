@@ -25,8 +25,14 @@
 
 import { qs, qsa, on } from '../core/dom.js';
 import { dict } from '../data/i18n.js';
+import { it } from '../data/i18n.it.js';
 
 const KEY  = 'lang';
+const LANGS = ['ru', 'en', 'it'];
+const NEXT = { ru: 'en', en: 'it', it: 'ru' };
+const NAME = { ru: 'Russian', en: 'English', it: 'Italiano' };
+
+const tr = (to, part, key) => (to === 'it' && it[part][key]) || dict[part][key];
 const SKIP = new Set(['SCRIPT', 'STYLE', 'SVG', 'NOSCRIPT']);
 const ATTRS = ['alt', 'aria-label', 'title'];
 
@@ -94,34 +100,34 @@ function walk() {
 /* --- Применение ----------------------------------------------------------- */
 
 function apply(to) {
-  const en = to === 'en';
+  const foreign = to !== 'ru';
 
   textSrc.forEach((ru, node) => {
-    const hit = dict.text[norm(ru)];
+    const hit = tr(to, 'text', norm(ru));
     if (!hit) return;
     /* пробелы по краям сохраняем: узлы вроде «В » стоят вплотную
        к соседнему <strong>, и без пробела слова слипнутся */
     const lead  = /^\s/.test(ru) ? ' ' : '';
     const trail = /\s$/.test(ru) ? ' ' : '';
-    node.nodeValue = en ? lead + hit + trail : ru;
+    node.nodeValue = foreign ? lead + hit + trail : ru;
   });
 
   htmlSrc.forEach((ru, el) => {
-    const hit = dict.html[norm(ru)];
-    if (hit) el.innerHTML = en ? hit : ru;
+    const hit = tr(to, 'html', norm(ru));
+    if (hit) el.innerHTML = foreign ? hit : ru;
   });
 
   attrSrc.forEach((store, el) => {
     Object.entries(store).forEach(([a, ru]) => {
-      const hit = dict.attrs[ru];
-      if (hit) el.setAttribute(a, en ? hit : ru);
+      const hit = tr(to, 'attrs', ru);
+      if (hit) el.setAttribute(a, foreign ? hit : ru);
     });
   });
 
   /* заголовок вкладки и описание живут в <head>, обходом они не задеты */
   const page = dict.pages[location.pathname.replace(/index\.html$/, '')];
   if (page) {
-    const m = en ? page.en : page.ru;
+    const m = (to === 'it' && it.pages[location.pathname.replace(/index\.html$/, '')]) || page[foreign ? 'en' : 'ru'];
     document.title = m.title;
     const d = qs('meta[name="description"]');
     if (d) d.setAttribute('content', m.desc);
@@ -133,9 +139,9 @@ function apply(to) {
   /* Кнопок в разметке две — в шапке и в меню; видна всегда одна, но подписи
      держим одинаковыми: иначе при смене ширины окна вторая покажет старый
      язык. Эти узлы обходом не задеты — их текст ставит скрипт. */
-  qsa('[data-lang-label]').forEach((el) => { el.textContent = en ? 'Russian' : 'English'; });
+  qsa('[data-lang-label]').forEach((el) => { el.textContent = NAME[NEXT[to]]; });
   qsa('[data-lang-toggle]').forEach((el) => {
-    el.setAttribute('aria-label', en ? 'Switch to Russian' : 'Переключить на английский');
+    el.setAttribute('aria-label', `Language: ${NAME[NEXT[to]]}`);
   });
 
   /* Ширины текста изменились: пилюли укладываются заново, а за ними
@@ -146,21 +152,29 @@ function apply(to) {
 /* --- Запуск --------------------------------------------------------------- */
 
 function initial() {
+  /* ?lang=it в ссылке важнее всего: такую ссылку можно отправить клиенту */
+  const asked = new URLSearchParams(location.search).get('lang');
+  if (LANGS.includes(asked)) {
+    try { localStorage.setItem(KEY, asked); } catch { /* приватный режим */ }
+    return asked;
+  }
   const saved = (() => { try { return localStorage.getItem(KEY); } catch { return null; } })();
-  if (saved === 'ru' || saved === 'en') return saved;
-  return navigator.language?.toLowerCase().startsWith('ru') ? 'ru' : 'en';
+  if (LANGS.includes(saved)) return saved;
+
+  const browser = (navigator.languages?.[0] || navigator.language || '').slice(0, 2).toLowerCase();
+  if (browser === 'it') return 'it';
+  return ['ru', 'be'].includes(browser) ? 'ru' : 'en';
 }
 
 export function initI18n() {
   walk();
 
   const start = initial();
-  if (start === 'en') apply('en');
-  else apply('ru');
+  apply(start);
 
   qsa('[data-lang-toggle]').forEach((btn) => {
     on(btn, 'click', () => {
-      const next = lang === 'ru' ? 'en' : 'ru';
+      const next = NEXT[lang];
       apply(next);
       try { localStorage.setItem(KEY, next); } catch { /* приватный режим */ }
 
