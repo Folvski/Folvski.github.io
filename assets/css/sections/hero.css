@@ -197,3 +197,17 @@
   .hero__lead    { margin-top: 14px; }
   .hero__actions { margin-top: 24px; gap: 12px; }
 }
+
+/* --- Итальянский ----------------------------------------------------------
+   «Sviluppatore» длиннее и с двумя «p»: чуть уменьшаем и приподнимаем,
+   чтобы хвосты меньше закрывали леттеринг. */
+
+.hero__script:lang(it) {
+  font-size: 13cqw;
+  translate: 0 -1.8cqw;
+}
+
+/* на телефоне «Design → Codice → Prodotto» помещается в одну строку */
+@media (max-width: 480px) {
+  .hero__title:lang(it) { font-size: 5.8vw; }
+}

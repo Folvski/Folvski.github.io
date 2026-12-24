@@ -1,6 +1,12 @@
 /* Итальянский словарь: ключи те же, что в i18n.js. Чего нет здесь, берётся из английского. */
 export const it = {
   text: {
+    "Developer": "Sviluppatore",
+    "Code": "Codice",
+    "Product": "Prodotto",
+    "Frontend": "Front-end",
+    "CMS systems": "Sistemi CMS",
+    "English B1": "Inglese B1",
     "Наверх": "Torna su",
     "Что я сделал": "Che cosa ho fatto",
     "Каждый проект проходит через чёткие этапы. Так я контролирую качество, соблюдаю сроки и держу клиента.": "Ogni progetto attraversa fasi ben definite. Così tengo sotto controllo la qualità, rispetto le scadenze e tengo il cliente al corrente.",
@@ -486,7 +492,7 @@ export const it = {
     "Конкурсный проект сайта, посвящённого Великой Отечественной войне: структура, визуал и подача исторического материала.": "Sito da concorso dedicato alla Seconda guerra mondiale sul fronte orientale: struttura, veste grafica e presentazione del materiale storico.",
     "Дизайн наклейки против киберпреступности выпускается на продукции «Лидской муки» по всей Гродненской области.": "L’adesivo contro la criminalità informatica che ho disegnato compare sui prodotti «Lidskaja Muka» in tutta la regione di Grodno.",
     "Учебное заведение, специальность": "Istituto, specializzazione",
-    "Гродненский Государственный Политехнический колледж - техник программист": "Collegio politecnico statale di Grodno - tecnico programmatore",
+    "Гродненский Государственный Политехнический колледж - техник программист": "Istituto politecnico statale di Grodno - tecnico programmatore",
     "Курсы и практика по веб-дизайну, UI/UX, вёрстке и разработке. Личные проекты как способ разобраться в теме на практике: 3D-головоломка JigSaw на Unity и C#, 2D-аркада Neverland на C++ и SFML.": "Corsi ed esercitazioni di web design, UI/UX, codice e sviluppo. Progetti personali per capire ogni argomento con la pratica: il rompicapo 3D JigSaw in Unity e C# e l’arcade 2D Neverland in C++ e SFML.",
     "Я дизайнер и разработчик — и обе эти стороны развиваю одинаково.": "Sono un designer e uno sviluppatore, e coltivo entrambe le anime con lo stesso impegno.",
     "совмещаю оба направления": "unisco le due competenze",
@@ -609,7 +615,7 @@ export const it = {
     "Я не могу «просто пользоваться» интерфейсами&nbsp;— я всегда анализирую их, чтобы понять, <strong>как можно сделать лучше.</strong>": "Non riesco a «usare e basta» un’interfaccia: la analizzo sempre per capire <strong>come si potrebbe migliorare.</strong>",
     "От шрифта на чеке до интерфейса сложнейших систем&nbsp;— каждая деталь заслуживает того, <strong>чтобы быть удобной.</strong>": "Dal font di uno scontrino all’interfaccia dei sistemi più complessi, ogni dettaglio merita <strong>di essere comodo da usare.</strong>",
     "Думаю, что отношение к дизайну <br>идеально выразил Стив Джобс:": "Penso che l’approccio al design <br>lo abbia espresso alla perfezione Steve Jobs:",
-    "«Дизайн&nbsp;— это не то, как предмет <br>выглядит, а то, как он работает»": "«Il design non è come un oggetto <br>appare, ma come funziona»",
+    "«Дизайн&nbsp;— это не то, как предмет <br>выглядит, а то, как он работает»": "«Il design non è l’aspetto <br>di un oggetto, ma il modo in cui funziona»",
     "Проектирую сайты, где дизайн работает на результат: понятная навигация, акценты и чистая подача <strong>с заботой о пользователе.</strong>": "Progetto siti in cui il design porta risultati: navigazione chiara, i giusti punti di attenzione e una presentazione pulita, <strong>mettendo al centro l’utente.</strong>",
     "Создаю удобные интерфейсы, дизайн-системы и интерактивные прототипы с фокусом на <strong>логику</strong> и <strong>пользовательский опыт</strong>.": "Creo interfacce intuitive, design system e prototipi interattivi, puntando su <strong>logica</strong> ed <strong>esperienza utente</strong>.",
     "Я переношу дизайн в код: чистая вёрстка, адаптивность, анимации и интерактив на HTML, CSS и JS. <strong>С вниманием к мелким деталям)</strong>": "Trasformo il design in codice: markup pulito, layout responsive, animazioni e interazioni in HTML, CSS e JS. <strong>Con cura per i piccoli dettagli)</strong>",
@@ -620,6 +626,7 @@ export const it = {
     'Открыт к сотрудничеству <br>и новым проектам': 'Aperto a collaborazioni <br>e nuovi progetti',
   },
   attrs: {
+    "Language": "Lingua",
     "AllStarsGym — свет, тени и цвет": "AllStarsGym — luce, ombre e colore",
     "Merra Immobiliare — бриф и исследование": "Merra Immobiliare — brief e ricerca",
     "Merra Immobiliare — тестирование и запуск": "Merra Immobiliare — test e lancio",
