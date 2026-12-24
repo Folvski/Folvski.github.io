@@ -123,9 +123,9 @@ function apply(to) {
   });
 
   /* заголовок вкладки и описание живут в <head>, обходом они не задеты */
-  const page = dict.pages[location.pathname.replace(/index\.html$/, '')];
+  const page = dict.pages[location.pathname.replace(/index\.html$/, '').replace(/^\/it\/?$/, '/')];
   if (page) {
-    const m = (to === 'it' && it.pages[location.pathname.replace(/index\.html$/, '')]) || page[foreign ? 'en' : 'ru'];
+    const m = (to === 'it' && it.pages[location.pathname.replace(/index\.html$/, '').replace(/^\/it\/?$/, '/')]) || page[foreign ? 'en' : 'ru'];
     document.title = m.title;
     const d = qs('meta[name="description"]');
     if (d) d.setAttribute('content', m.desc);
@@ -154,6 +154,11 @@ function initial() {
   if (LANGS.includes(asked)) {
     try { localStorage.setItem(KEY, asked); } catch { /* приватный режим */ }
     return asked;
+  }
+  /* отдельная страница /it/ всегда открывается по-итальянски */
+  if (/^\/it(\/|$)/.test(location.pathname)) {
+    try { localStorage.setItem(KEY, 'it'); } catch { /* приватный режим */ }
+    return 'it';
   }
   const saved = (() => { try { return localStorage.getItem(KEY); } catch { return null; } })();
   if (LANGS.includes(saved)) return saved;

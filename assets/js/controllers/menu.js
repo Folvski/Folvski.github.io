@@ -11,7 +11,7 @@ export function initMenu() {
   if (!header) return;
 
   /* --- активный пункт по текущему пути ---------------------------------- */
-  const path = location.pathname.replace(/\/index\.html$/, '/');
+  const path = location.pathname.replace(/\/index\.html$/, '/').replace(/^\/it\/?$/, '/');
   qsa('[data-nav-link]', header).forEach((link) => {
     const href = link.getAttribute('href') || '';
     if (href.includes('#')) return;          // якоря не считаем текущей страницей

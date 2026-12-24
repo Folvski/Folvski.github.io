@@ -50,7 +50,7 @@ export const site = {
     {
       key:   'vb',
       icon:  'viber-new',
-      ratio: 0.75,
+      ratio: 1,
       label: 'Viber: +375 (29) 776-84-19',
       href:  'tel:+375297768419',
       app:   'viber://chat?number=375297768419',
