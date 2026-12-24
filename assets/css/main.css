@@ -30,7 +30,7 @@
 @import url('sections/about.css');
 @import url('sections/projects.css');
 @import url('sections/design.css');
-@import url('sections/how-i-work.css');
+@import url('sections/how-i-work.css?v=2');
 @import url('sections/skills.css');
 @import url('sections/contacts.css');
 @import url('sections/years.css');

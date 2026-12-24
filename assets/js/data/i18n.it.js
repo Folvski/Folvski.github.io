@@ -1,6 +1,22 @@
 /* Итальянский словарь: ключи те же, что в i18n.js. Чего нет здесь, берётся из английского. */
 export const it = {
   text: {
+    "Я дизайнер и разработчик — и обе эти стороны развиваю одинаково.": "Sono un designer e uno sviluppatore, e coltivo entrambe le anime con lo stesso impegno.",
+    "совмещаю оба направления": "unisco le due competenze",
+    "14 лет - 2020": "14 anni - 2020",
+    "15 лет - 2021": "15 anni - 2021",
+    "16 лет - 2022": "16 anni - 2022",
+    "17 лет - 2023": "17 anni - 2023",
+    "18 лет - 2024": "18 anni - 2024",
+    "19 лет - 2025": "19 anni - 2025",
+    "20 лет - 2026": "20 anni - 2026",
+    "Тут всё и началось. Наткнулся на видео Андрея Гаврилова про основы веб-дизайна, и впервые открыл Figma, как сейчас помню свои эмоции от первого макета)": "È iniziato tutto da qui. Mi sono imbattuto in un video di Andrej Gavrilov sulle basi del web design e ho aperto Figma per la prima volta: ricordo ancora l’emozione del mio primo mockup)",
+    "Реально сильно втягиваюсь в дизайн, смотрю курсы, пробую новое, первые лендинги, проекты, первые «вау, получилось»": "Il design mi appassiona sempre di più: seguo corsi e sperimento. Arrivano le prime landing page, i primi progetti, i primi «wow, ce l’ho fatta».",
+    "Год, когда я по-настоящему влюбился в визуал. Графический дизайн, брендинг, UI/UX — хотелось попробовать всё сразу.": "L’anno in cui mi sono davvero innamorato del visual. Graphic design, branding, UI/UX: volevo provare tutto subito.",
+    "Понял, что дизайна мне мало. Поступил на программиста — и это открыло для меня совсем другую сторону работы. Уже тогда я выбрал для себя свое дело)": "Ho capito che il design non mi bastava. Ho iniziato a studiare programmazione, e mi si è aperto un lato del lavoro completamente diverso. Già allora avevo scelto la mia strada)",
+    "Веб-разработка, WordPress, C#. Учусь применять то, что изучаю, и собирать проекты не только красивыми, но и живыми, с буквально педантичным вниманием к деталям.": "Sviluppo web, WordPress, C#. Imparo a mettere in pratica ciò che studio e a creare progetti non solo belli, ma anche vivi, con un’attenzione quasi maniacale ai dettagli.",
+    "Коммерческие, социальные, дизайнерские проекты, конкурсы, серьёзные заказы. Год, когда я понял, что хочу заниматься этим всю жизнь)": "Progetti commerciali, sociali e di design, concorsi, incarichi importanti. L’anno in cui ho capito che voglio fare questo per tutta la vita)",
+    "Вот я здесь. Свой личный сайт, любимое дело и куча идей впереди. Путь только начинается!": "Ed eccomi qui. Il mio sito personale, il lavoro che amo e un sacco di idee per il futuro. Il viaggio è appena cominciato!",
     "Проекты": "Progetti",
     "Компетенции": "Competenze",
     "Мой взгляд": "La mia visione",
@@ -75,6 +91,8 @@ export const it = {
     'Нестеренко Иван Андреевич': 'Ivan Nesterenko',
   },
   html: {
+    "В <strong>2020</strong> году я начал заниматься дизайном. Создавал графику, логотипы, интерфейсы, сайты, рекламные материалы и работал с реальными клиентами.": "Nel <strong>2020</strong> ho iniziato a occuparmi di design. Ho creato grafiche, loghi, interfacce, siti e materiali pubblicitari, lavorando con clienti veri.",
+    "В <strong>2023</strong> году параллельно начал изучать программирование. За это время разработка стала второй частью моего профессионального пути. Сейчас я <strong>совмещаю оба направления</strong> и стараюсь создавать продукты, которые хорошо выглядят не только в Figma, но и работают в реальном мире.": "Nel <strong>2023</strong> ho iniziato a studiare anche programmazione. Da allora lo sviluppo è diventato la seconda anima del mio percorso professionale. Oggi <strong>unisco le due competenze</strong> e cerco di creare prodotti che non solo siano belli in Figma, ma che funzionino anche nel mondo reale.",
     "UI/UX дизайнер и разработчик в одном лице. Я <strong>обладаю огромным</strong> количеством навыков и знаний, а также имею опыт во многих дизайнерских программах&nbsp;— всё это помогает мне создавать удобные, красивые и технически продуманные интерфейсы:": "Sono UI/UX designer e sviluppatore in un’unica persona. <strong>Ho un ampio bagaglio</strong> di competenze e conoscenze e so usare molti programmi di design: tutto questo mi aiuta a creare interfacce comode, belle e tecnicamente solide:",
     "Реклама на билбордах, верстка в меню, дизайн кассы самообслуживания&nbsp;— я оцениваю это все с <strong>точки зрения дизайна.</strong>": "Cartelloni pubblicitari, impaginazione di menu, schermate delle casse self-service: valuto tutto <strong>dal punto di vista del design.</strong>",
     "Я не могу «просто пользоваться» интерфейсами&nbsp;— я всегда анализирую их, чтобы понять, <strong>как можно сделать лучше.</strong>": "Non riesco a «usare e basta» un’interfaccia: la analizzo sempre per capire <strong>come si potrebbe migliorare.</strong>",
@@ -91,11 +109,13 @@ export const it = {
     'Открыт к сотрудничеству <br>и новым проектам': 'Aperto a collaborazioni <br>e nuovi progetti',
   },
   attrs: {
+    "Иван Нестеренко": "Ivan Nesterenko",
     "Сайт Merra Immobiliare": "Sito di Merra Immobiliare",
     "Портфолио Nesterenko Studio": "Portfolio di Nesterenko Studio",
     "Сайт event-агентства VibeX": "Sito dell’agenzia di eventi VibeX",
   },
   pages: {
+    '/pages/about.html': { title: 'Chi sono — Ivan Nesterenko', desc: 'Dal primo mockup in Figma ai progetti commerciali.' },
     '/': { title: 'Ivan Nesterenko — designer e sviluppatore web', desc: 'Portfolio: siti web, UI/UX, front-end, branding e CMS.' },
   },
 };
