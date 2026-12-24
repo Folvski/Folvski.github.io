@@ -29,8 +29,6 @@ import { it } from '../data/i18n.it.js';
 
 const KEY  = 'lang';
 const LANGS = ['ru', 'en', 'it'];
-const NEXT = { ru: 'en', en: 'it', it: 'ru' };
-const NAME = { ru: 'Russian', en: 'English', it: 'Italiano' };
 
 const tr = (to, part, key) => (to === 'it' && it[part][key]) || dict[part][key];
 const SKIP = new Set(['SCRIPT', 'STYLE', 'SVG', 'NOSCRIPT']);
@@ -139,9 +137,8 @@ function apply(to) {
   /* Кнопок в разметке две — в шапке и в меню; видна всегда одна, но подписи
      держим одинаковыми: иначе при смене ширины окна вторая покажет старый
      язык. Эти узлы обходом не задеты — их текст ставит скрипт. */
-  qsa('[data-lang-label]').forEach((el) => { el.textContent = NAME[NEXT[to]]; });
-  qsa('[data-lang-toggle]').forEach((el) => {
-    el.setAttribute('aria-label', `Language: ${NAME[NEXT[to]]}`);
+  qsa('[data-lang]').forEach((el) => {
+    el.setAttribute('aria-pressed', String(el.dataset.lang === to));
   });
 
   /* Ширины текста изменились: пилюли укладываются заново, а за ними
@@ -172,16 +169,24 @@ export function initI18n() {
   const start = initial();
   apply(start);
 
-  qsa('[data-lang-toggle]').forEach((btn) => {
-    on(btn, 'click', () => {
-      const next = NEXT[lang];
-      apply(next);
-      try { localStorage.setItem(KEY, next); } catch { /* приватный режим */ }
+  const pickers = qsa('[data-lang-picker]');
+  const setOpen = (picker, open) => {
+    picker.classList.toggle('is-open', open);
+    qs('[data-lang-toggle]', picker).setAttribute('aria-expanded', String(open));
+  };
 
-      /* пока курсор на кнопке, держим её раскрытой: иначе она схлопывается
-         прямо под указателем и подпись не успевает прочитаться */
-      btn.classList.add('is-open');
-      on(btn, 'pointerleave', () => btn.classList.remove('is-open'), { once: true });
+  pickers.forEach((picker) => {
+    on(qs('[data-lang-toggle]', picker), 'click', () => setOpen(picker, !picker.classList.contains('is-open')));
+    qsa('[data-lang]', picker).forEach((item) => {
+      on(item, 'click', () => {
+        apply(item.dataset.lang);
+        try { localStorage.setItem(KEY, item.dataset.lang); } catch { /* приватный режим */ }
+        setOpen(picker, false);
+      });
     });
   });
+
+  /* клик мимо и Escape закрывают список */
+  on(document, 'click', (e) => pickers.forEach((p) => { if (!p.contains(e.target)) setOpen(p, false); }));
+  on(document, 'keydown', (e) => { if (e.key === 'Escape') pickers.forEach((p) => setOpen(p, false)); });
 }

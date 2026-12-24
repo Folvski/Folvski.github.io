@@ -19,12 +19,16 @@
       <!-- Переключатель языка. Подпись проставляет controllers/i18n.js:
            «English», когда сайт русский, и «Russian», когда английский.
            На <=1024 эта кнопка скрыта — там она живёт внутри меню. -->
-      <button class="lang" type="button" data-lang-toggle>
-        <span class="lang__icon" aria-hidden="true">
+      <div class="lang-picker" data-lang-picker>
+        <button class="lang" type="button" data-lang-toggle aria-expanded="false" aria-label="Language">
           <img src="/assets/img/icons/language.svg" alt="" width="25" height="25">
-        </span>
-        <span class="lang__slot"><span class="lang__label" data-lang-label>English</span></span>
-      </button>
+        </button>
+        <div class="lang-picker__list">
+          <button class="lang-picker__item" type="button" data-lang="en">en</button>
+          <button class="lang-picker__item" type="button" data-lang="it">it</button>
+          <button class="lang-picker__item" type="button" data-lang="ru">ru</button>
+        </div>
+      </div>
 
       <button class="burger" type="button" data-burger
               aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
@@ -50,12 +54,16 @@
       <!-- Тот же переключатель, но для телефона и планшета: на узком экране
            он живёт здесь, а не в шапке — там и так тесно. Работают обе
            кнопки, скрипт держит их подписи одинаковыми. -->
-      <button class="lang lang--menu" type="button" data-lang-toggle>
-        <span class="lang__icon" aria-hidden="true">
+      <div class="lang-picker lang-picker--menu" data-lang-picker>
+        <button class="lang" type="button" data-lang-toggle aria-expanded="false" aria-label="Language">
           <img src="/assets/img/icons/language.svg" alt="" width="25" height="25">
-        </span>
-        <span class="lang__slot"><span class="lang__label" data-lang-label>English</span></span>
-      </button>
+        </button>
+        <div class="lang-picker__list">
+          <button class="lang-picker__item" type="button" data-lang="en">en</button>
+          <button class="lang-picker__item" type="button" data-lang="it">it</button>
+          <button class="lang-picker__item" type="button" data-lang="ru">ru</button>
+        </div>
+      </div>
     </nav>
   </div>
 </header>

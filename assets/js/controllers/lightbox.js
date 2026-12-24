@@ -30,9 +30,12 @@ const LABELS = {
   en: { box: 'Image viewer', close: 'Close',
         prev: 'Previous', next: 'Next',
         open: 'Open image:', shot: 'project screenshot' },
+  it: { box: 'Visualizzatore di immagini', close: 'Chiudi',
+        prev: 'Precedente', next: 'Successiva',
+        open: 'Apri l’immagine:', shot: 'schermata del progetto' },
 };
 
-const labels = () => LABELS[document.documentElement.lang === 'en' ? 'en' : 'ru'];
+const labels = () => LABELS[document.documentElement.lang] || LABELS.ru;
 
 const ICON = {
   close: '<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',

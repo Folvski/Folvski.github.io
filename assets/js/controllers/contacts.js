@@ -42,7 +42,7 @@ function card(item) {
   glyph.style.setProperty('--d', item.ratio);
 
   const img = document.createElement('img');
-  img.src = `/assets/img/contacts/${item.key}.svg`;
+  img.src = `/assets/img/contacts/${item.icon || item.key}.svg`;
   img.alt = '';
   glyph.append(img);
 

@@ -26,7 +26,6 @@
               rgba(150, 60, 255, .21) 0%,
               rgba(120, 45, 220, .12) 50%,
               rgba(90, 30, 180, 0) 100%);
-  filter: blur(60px);
   pointer-events: none;
 }
 
@@ -91,37 +90,14 @@
   overflow: hidden;
 }
 
-/* Заливка полосы. Градиент бесконечно ползёт вправо.
-
-   Чтобы стык был незаметен, в картинку уложены ДВА одинаковых периода
-   (фиолетовый -> розовый -> светлый -> фиолетовый), а её ширина — 200%
-   полосы. Сдвиг от 100% к 0% по background-position равен ровно одному
-   периоду, поэтому кадр возврата совпадает с кадром старта.
-
-   --flow  скорость: больше значение — медленнее ползёт                   */
+/* Заливка полосы: неподвижный градиент, без постоянной анимации. */
 .step__fill {
-  --flow: 6s;
-
   display: block;
   width: 0;
   height: 100%;
   border-radius: var(--r-pill);
-  background-image: linear-gradient(90deg,
-    #6c45ff 0%,  #fa75f5 16.66%, #fdebff 33.33%,
-    #6c45ff 50%, #fa75f5 66.66%, #fdebff 83.33%,
-    #6c45ff 100%);
-  background-size: 200% 100%;
-  animation: step-flow var(--flow) linear infinite;
+  background-image: linear-gradient(90deg, #6c45ff 0%, #fa75f5 60%, #fdebff 100%);
   transition: width 1.1s var(--ease);
-}
-
-@keyframes step-flow {
-  from { background-position: 100% 50%; }
-  to   { background-position: 0% 50%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .step__fill { animation: none; background-position: 0 50%; }
 }
 
 /* заливка «наливается» после появления секции, с лесенкой по этапам */
